@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LightManip-0 Relay</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports": {
+  "three": "./vendor/three/build/three.webgpu.js",
+  "three/webgpu": "./vendor/three/build/three.webgpu.js",
+  "three/tsl": "./vendor/three/build/three.tsl.js",
+  "three/addons/": "./vendor/three/examples/jsm/"
+}}
+</script>
+<script type="module" src="relay.js"></script>
+</head>
+<body class="bare">
+<main>
+  <canvas id="view" aria-label="Two arms, a humanoid and a dog at a bench. Drag to turn, scroll to zoom."></canvas>
+  <canvas id="hud" aria-label="The instruction, the three bodies, and what the one whose turn it is sees"></canvas>
+  <p id="cover" role="status">Loading the robots…</p>
+</main>
+<aside>
+  <nav id="places" aria-label="Robots"></nav>
+  <h1>One API. All&nbsp;Robots. Zero&nbsp;Shot.</h1>
+  <form id="access">
+    <label for="key">API key</label>
+    <div class="join">
+      <input id="key" type="password" autocomplete="off" spellcheck="false" aria-describedby="keynote">
+      <button id="save">Use</button>
+    </div>
+    <p id="keynote" role="status"></p>
+  </form>
+  <div class="row">
+    <label>Layout <input id="seed" type="number" min="0" max="9999" value="0"></label>
+    <button id="reset" disabled>Reset</button>
+  </div>
+  <label class="check"><input id="plans" type="checkbox" checked> Show the model's plans</label>
+  <button id="start" class="main" disabled>Start</button>
+  <p id="note" role="status"></p>
+</aside>
+</body>
+</html>

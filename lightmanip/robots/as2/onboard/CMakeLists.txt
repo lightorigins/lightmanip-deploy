@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.20)
+project(as2_robot CXX)
+set(CMAKE_CXX_STANDARD 17)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+set(CMAKE_BUILD_RPATH_USE_ORIGIN ON)
+
+set(ONNXRUNTIME "" CACHE PATH "An unpacked release of ONNX Runtime 1.29 or later")
+set(UNITREE_SDK2 "" CACHE PATH "A checkout of unitree_sdk2")
+find_package(Eigen3 REQUIRED NO_MODULE)
+find_package(nlohmann_json REQUIRED)
+find_package(Threads REQUIRED)
+set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+add_subdirectory(${UNITREE_SDK2} unitree_sdk2)
+
+add_executable(as2_robot src/main.cpp src/body.cpp src/policy.cpp src/machine.cpp src/link.cpp src/piper.cpp)
+target_include_directories(as2_robot PRIVATE ${ONNXRUNTIME}/include)
+target_link_libraries(as2_robot PRIVATE ${ONNXRUNTIME}/lib/libonnxruntime.so Eigen3::Eigen
+  nlohmann_json::nlohmann_json Threads::Threads unitree_sdk2)
+target_compile_options(as2_robot PRIVATE -Wall -Wextra)
+target_compile_definitions(as2_robot PRIVATE AS2_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")

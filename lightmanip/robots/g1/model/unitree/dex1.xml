@@ -1,0 +1,24 @@
+<mujoco model="dex1">
+  <compiler angle="radian" meshdir="meshes"/>
+  <asset>
+    <mesh name="base" file="Dex1_base_link.STL"/>
+    <mesh name="finger_1" file="Dex1_finger_link_1.STL"/>
+    <mesh name="finger_2" file="Dex1_finger_link_2.STL"/>
+  </asset>
+  <worldbody>
+    <body name="base">
+      <inertial pos="0.043853 -0.0001306 1.4003E-05" mass="0.19138" fullinertia="7.4842E-05 5.861E-05 3.9364E-05 1.6252E-07 -8.0516E-09 -3.5931E-08"/>
+      <geom type="mesh" contype="0" conaffinity="0" mesh="base" rgba="0.79216 0.81961 0.93333 1"/>
+      <body name="finger_1">
+        <inertial pos="0.073453 -0.011173 0.0086355" mass="0.086783" fullinertia="2.5583E-05 1.4549E-05 3.6013E-05 5.1557E-07 -6.3178E-07 7.8542E-08"/>
+        <joint name="finger_1" type="slide" axis="0 -1 0" range="-0.02 0.0245"/>
+        <geom type="mesh" contype="0" conaffinity="0" mesh="finger_1" rgba="0.41 0.41 0.41 1"/>
+      </body>
+      <body name="finger_2">
+        <inertial pos="0.073453 0.011173 -0.0086355" mass="0.086783" fullinertia="2.5583E-05 1.4549E-05 3.6013E-05 -5.1557E-07 6.3178E-07 7.8542E-08"/>
+        <joint name="finger_2" type="slide" axis="0 1 0" range="-0.02 0.0245"/>
+        <geom type="mesh" contype="0" conaffinity="0" mesh="finger_2" rgba="0.41 0.41 0.41 1"/>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

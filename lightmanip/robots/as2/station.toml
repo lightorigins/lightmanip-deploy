@@ -1,0 +1,15 @@
+# What differs from one AS2 to the next. Copy this file and fill it in before the robot moves.
+
+robot = "as2"
+
+# Where the TCP goes: x ahead of the standing robot, y to its left and z above the floor in meters, and how many degrees
+# the hand points down.
+start = [0.45, 0, 0.57, 60]  # where a task begins, for a table of 0.30 m. Go higher for a higher one.
+rest = [0.534, 0, 0.756, 40]  # above the table, from where the arm can fold
+
+# The UVC camera on the wrist, which sends MJPG. List yours with: ls -l /dev/v4l/by-id
+# Frames are cropped at the center to 4:3 and scaled to 640 x 480. exposure (units of 100 us), gain and focus are
+# optional. The API calls the camera of a single hand left.
+[cameras.left]
+device = "/dev/v4l/by-id/REPLACE-wrist"
+size = [640, 480]

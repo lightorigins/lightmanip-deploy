@@ -1,0 +1,6 @@
+# The stiffness and the damping that each joint of your PiPER really has, for each unit that its motor drive is sent.
+# Copy this file to piper.conf, measure your arm and fill in six numbers a line, from the base to the wrist.
+# DO NOT GUESS, and do not enter 1: the drives are many times stiffer than their messages say. If the numbers are too
+# low, the arm gets too stiff and chatters. as2_robot does not start before both lines are complete.
+stiffness
+damping

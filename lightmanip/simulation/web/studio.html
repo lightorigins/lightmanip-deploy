@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LightManip-0 Studio</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports": {
+  "three": "./vendor/three/build/three.webgpu.js",
+  "three/webgpu": "./vendor/three/build/three.webgpu.js",
+  "three/tsl": "./vendor/three/build/three.tsl.js",
+  "three/addons/": "./vendor/three/examples/jsm/"
+}}
+</script>
+<script type="module" src="studio.js"></script>
+</head>
+<body>
+<main>
+  <canvas id="view" aria-label="The robot at its table. Drag to turn, scroll to zoom."></canvas>
+  <p id="cover" role="status">Loading the robot…</p>
+  <div id="legend"></div>
+  <div id="cameras"></div>
+</main>
+<aside>
+  <nav id="places" aria-label="Robots"></nav>
+  <h1 id="robot">LightManip-0 Studio</h1>
+  <form id="access">
+    <label for="key">API key</label>
+    <div class="join">
+      <input id="key" type="password" autocomplete="off" spellcheck="false" aria-describedby="keynote">
+      <button id="save">Use</button>
+    </div>
+    <p id="keynote" role="status"></p>
+  </form>
+  <div class="row">
+    <label>Task <select id="task"></select></label>
+    <label class="narrow">Layout <input id="seed" type="number" min="0" max="9999" value="0"></label>
+  </div>
+  <label>Instruction <textarea id="instruction" rows="2"></textarea></label>
+  <div class="row">
+    <label>Speed <select id="speed"><option value="1">1×</option><option value="0.75">0.75×</option><option value="0.5">0.5×</option></select></label>
+    <label>Most requests <input id="steps" type="number" min="1" max="500" value="250"></label>
+  </div>
+  <div class="row">
+    <button id="start" class="main" disabled>Start</button>
+    <button id="reset" disabled>Reset</button>
+  </div>
+  <p id="note" role="status"></p>
+  <dl id="facts">
+    <dt>In place</dt><dd id="done">–</dd>
+    <dt>Requests</dt><dd id="count">–</dd>
+    <dt>Reply time</dt><dd id="latency">–</dd>
+    <dt>Real-time factor</dt><dd id="pace">–</dd>
+    <dt>Picture rate</dt><dd id="fps">–</dd>
+  </dl>
+  <h2>Plan and motion</h2>
+  <canvas id="chart" aria-label="Each hand's position over the last seconds, and the plan ahead"></canvas>
+  <label class="check"><input id="plans" type="checkbox" checked> Show the plans in the scene</label>
+</aside>
+</body>
+</html>

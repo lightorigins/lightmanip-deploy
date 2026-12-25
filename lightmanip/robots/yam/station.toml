@@ -1,0 +1,38 @@
+# What differs from one station to the next. Copy this file and measure the values on yours before the arms move.
+
+robot = "yam"
+clearance = 0.02                # smallest planned distance between the two arms, meters
+
+# Joint angles in degrees. The arms go from rest to start in a straight line in joint space, and back.
+start = [0, 55.0, 49.3, -46.4, 0, 0]  # hands above the table, where a task begins
+rest = [0, 5, 5, 0, 0, 0]       # folded, where the arms can be let go. YAM has no brakes.
+
+# Where each hand's TCP may go, in the base frame of its own arm, meters. Set z to the height of your table.
+[workspace]
+x = [0.10, 0.75]
+y = [-0.50, 0.50]
+z = [-0.01, 0.60]
+
+# Where the bases are in the robot's model, meters. The left arm's is the origin.
+[bases]
+right = [0.0, -0.60, 0.0]
+
+# The CAN interface of each arm.
+[arms]
+left = "can_left"
+right = "can_right"
+
+# UVC cameras that send MJPG at 30 Hz. List yours with: ls -l /dev/v4l/by-path
+# Frames are cropped at the center to 4:3 and scaled to 640 x 480.
+# exposure (units of 100 us), gain and focus are optional. Leave them out for automatic control.
+[cameras.top]
+device = "/dev/v4l/by-path/REPLACE-top"
+size = [1280, 720]
+
+[cameras.left]
+device = "/dev/v4l/by-path/REPLACE-left-wrist"
+size = [640, 480]
+
+[cameras.right]
+device = "/dev/v4l/by-path/REPLACE-right-wrist"
+size = [640, 480]

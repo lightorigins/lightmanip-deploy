@@ -1,0 +1,321 @@
+<mujoco model="as2_piper">
+  <compiler angle="radian" meshdir="meshes" />
+  <default>
+    <default class="visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" />
+    </default>
+    <default class="collision">
+      <geom group="3" solref="0.002 1" priority="1" />
+    </default>
+  </default>
+  <asset>
+    <material name="shell_dark" rgba="0.20 0.21 0.23 1" metallic="0.3" roughness="0.45" />
+    <material name="cap_silver" rgba="0.74 0.76 0.79 1" metallic="0.5" roughness="0.38" />
+    <material name="calf_silver" rgba="0.82 0.83 0.85 1" metallic="0.5" roughness="0.42" />
+    <material name="rubber_black" rgba="0.07 0.07 0.08 1" metallic="0" roughness="0.85" />
+    <material name="payload_dark" rgba="0.13 0.14 0.15 1" metallic="0.2" roughness="0.6" />
+    <material name="piper_silver" rgba="0.80 0.81 0.83 1" metallic="0.5" roughness="0.35" />
+    <material name="piper_dark" rgba="0.12 0.12 0.13 1" metallic="0.2" roughness="0.5" />
+    <mesh file="base_link.stl" />
+    <mesh file="FL_hip.stl" />
+    <mesh file="FL_thigh.stl" />
+    <mesh file="FL_calf.stl" />
+    <mesh file="FL_foot.stl" />
+    <mesh file="FR_hip.stl" />
+    <mesh file="FR_thigh.stl" />
+    <mesh file="FR_calf.stl" />
+    <mesh file="FR_foot.stl" />
+    <mesh file="RL_hip.stl" />
+    <mesh file="RL_thigh.stl" />
+    <mesh file="RL_calf.stl" />
+    <mesh file="RR_hip.stl" />
+    <mesh file="RR_thigh.stl" />
+    <mesh file="RR_calf.stl" />
+    <mesh file="piper_base_link.stl" />
+    <mesh file="piper_link1.stl" />
+    <mesh file="piper_link2.stl" />
+    <mesh file="piper_link3.stl" />
+    <mesh file="piper_link4.stl" />
+    <mesh file="piper_link5.stl" />
+    <mesh file="piper_link6.stl" />
+    <mesh file="flange.stl" />
+    <mesh file="gripper_base.stl" />
+    <mesh file="finger.stl" />
+  </asset>
+  <worldbody>
+    <body name="base_link" pos="0 0 0.34">
+      <inertial pos="0.045604 -0.0009 0.020368" quat="0.00794069 0.618593 0.00566881 0.785651" mass="8.8" diaginertia="0.152525 0.137384 0.037725" />
+      <freejoint name="root" />
+      <geom class="visual" mesh="base_link" material="shell_dark" />
+      <geom class="collision" type="box" size="0.1 0.112 0.07" pos="0 0 0.006" />
+      <geom class="collision" size="0.043" pos="0.283 0 0.078" />
+      <geom class="collision" type="cylinder" size="0.045 0.03" pos="0.23 0 0.085" quat="0.667463 0 0.744643 0" />
+      <body name="FL_hip" pos="0.2119 0.06 0">
+        <inertial pos="-0.0046547 -0.0088505 3.4235e-05" quat="0.554825 0.563062 0.425623 0.440426" mass="0.695" diaginertia="0.000582434 0.000550283 0.000447303" />
+        <joint name="FL_hip_joint" axis="1 0 0" range="-0.785 0.785" armature="0.03" actuatorfrcrange="-60 60" />
+        <geom class="visual" mesh="FL_hip" material="cap_silver" />
+        <body name="FL_thigh" pos="0 0.1054 0">
+          <inertial pos="-0.0060186 -0.024079 -0.0374" quat="0.987997 0.129345 0.0616652 0.0576939" mass="1.25" diaginertia="0.0061413 0.0057051 0.0012124" />
+          <joint name="FL_thigh_joint" axis="0 1 0" range="-2 3.492" armature="0.03" actuatorfrcrange="-60 60" />
+          <geom class="visual" mesh="FL_thigh" material="shell_dark" />
+          <geom class="collision" type="cylinder" size="0.04 0.05" pos="0 -0.03 0" quat="0.707035 0.707179 0 0" />
+          <geom class="collision" type="box" size="0.0225 0.015 0.07" pos="-0.02 0 -0.09" quat="0.99875 0 0.0499792 0" />
+          <geom class="collision" type="box" size="0.005 0.0175 0.02" pos="-0.02 0 -0.21" quat="0.926798 0 -0.375559 0" />
+          <body name="FL_calf" pos="0 0 -0.212">
+            <inertial pos="0.0078616 -7.7635e-08 -0.085034" quat="0.705901 -0.0412696 -0.0412696 0.705901" mass="0.22" diaginertia="0.001123 0.0011103 3.49173e-05" />
+            <joint name="FL_calf_joint" axis="0 1 0" range="-2.7677 -0.8133" armature="0.03" actuatorfrcrange="-90 90" />
+            <geom class="visual" mesh="FL_calf" material="calf_silver" />
+            <geom class="collision" type="cylinder" size="0.013 0.025" pos="0.011 0 -0.08" quat="0.989864 0 -0.142018 0" />
+            <geom class="collision" type="cylinder" size="0.012 0.03" pos="0.0215 0 -0.13" quat="0.99875 0 -0.0499792 0" />
+            <geom class="collision" type="cylinder" size="0.012 0.0275" pos="0.02 0 -0.185" quat="0.997189 0 0.0749297 0" />
+            <body name="FL_pad_x" pos="0 0 -0.21344" quat="0.930507622 0 0.366272529 0">
+              <inertial pos="0 0 0" mass="0.005" diaginertia="1e-07 1e-07 1e-07" />
+              <joint name="FL_pad_x_joint" type="slide" axis="1 0 0" range="-0.004 0.004" stiffness="15000" damping="50" armature="0.01" />
+              <body name="FL_pad_y">
+                <inertial pos="0 0 0" mass="0.005" diaginertia="1e-07 1e-07 1e-07" />
+                <joint name="FL_pad_y_joint" type="slide" axis="0 1 0" range="-0.004 0.004" stiffness="15000" damping="50" armature="0.01" />
+                <body name="FL_pad_z">
+                  <inertial pos="0 0 0" mass="0.005" diaginertia="1e-07 1e-07 1e-07" />
+                  <joint name="FL_pad_z_joint" type="slide" axis="0 0 1" range="0 0.008" stiffness="40000" damping="150" armature="0.01" />
+                  <body name="FL_foot" quat="0.930507622 0 -0.366272529 0">
+                    <inertial pos="0 0 0" mass="0.03" diaginertia="1e-05 1e-05 1e-05" />
+                    <geom class="visual" mesh="FL_foot" material="rubber_black" />
+                    <geom class="collision" size="0.028" pos="0.0012 0 0.0012" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="FR_hip" pos="0.2119 -0.06 0">
+        <inertial pos="-0.0046547 0.0088505 3.4234e-05" quat="0.440426 0.425623 0.563062 0.554825" mass="0.695" diaginertia="0.000582434 0.000550283 0.000447303" />
+        <joint name="FR_hip_joint" axis="1 0 0" range="-0.785 0.785" armature="0.03" actuatorfrcrange="-60 60" />
+        <geom class="visual" mesh="FR_hip" material="cap_silver" />
+        <body name="FR_thigh" pos="0 -0.1054 0">
+          <inertial pos="-0.0060187 0.02408 -0.037399" quat="0.987996 -0.12935 0.0616633 -0.0577" mass="1.25" diaginertia="0.0061414 0.00570534 0.00121236" />
+          <joint name="FR_thigh_joint" axis="0 1 0" range="-2 3.492" armature="0.03" actuatorfrcrange="-60 60" />
+          <geom class="visual" mesh="FR_thigh" material="shell_dark" />
+          <geom class="collision" type="cylinder" size="0.04 0.05" pos="0 0.03 0" quat="0.707035 0.707179 0 0" />
+          <geom class="collision" type="box" size="0.0225 0.015 0.07" pos="-0.02 0 -0.09" quat="0.99875 0 0.0499792 0" />
+          <geom class="collision" type="box" size="0.005 0.0175 0.02" pos="-0.02 0 -0.21" quat="0.926798 0 -0.375559 0" />
+          <body name="FR_calf" pos="0 0 -0.212">
+            <inertial pos="0.0078616 -8.926e-08 -0.085034" quat="0.705901 -0.0412696 -0.0412696 0.705901" mass="0.22" diaginertia="0.001123 0.0011103 3.49173e-05" />
+            <joint name="FR_calf_joint" axis="0 1 0" range="-2.7677 -0.8133" armature="0.03" actuatorfrcrange="-90 90" />
+            <geom class="visual" mesh="FR_calf" material="calf_silver" />
+            <geom class="collision" type="cylinder" size="0.013 0.025" pos="0.011 0 -0.08" quat="0.989864 0 -0.142018 0" />
+            <geom class="collision" type="cylinder" size="0.012 0.03" pos="0.0215 0 -0.13" quat="0.99875 0 -0.0499792 0" />
+            <geom class="collision" type="cylinder" size="0.012 0.0275" pos="0.02 0 -0.185" quat="0.997189 0 0.0749297 0" />
+            <body name="FR_pad_x" pos="0 0 -0.21344" quat="0.930507622 0 0.366272529 0">
+              <inertial pos="0 0 0" mass="0.005" diaginertia="1e-07 1e-07 1e-07" />
+              <joint name="FR_pad_x_joint" type="slide" axis="1 0 0" range="-0.004 0.004" stiffness="15000" damping="50" armature="0.01" />
+              <body name="FR_pad_y">
+                <inertial pos="0 0 0" mass="0.005" diaginertia="1e-07 1e-07 1e-07" />
+                <joint name="FR_pad_y_joint" type="slide" axis="0 1 0" range="-0.004 0.004" stiffness="15000" damping="50" armature="0.01" />
+                <body name="FR_pad_z">
+                  <inertial pos="0 0 0" mass="0.005" diaginertia="1e-07 1e-07 1e-07" />
+                  <joint name="FR_pad_z_joint" type="slide" axis="0 0 1" range="0 0.008" stiffness="40000" damping="150" armature="0.01" />
+                  <body name="FR_foot" quat="0.930507622 0 -0.366272529 0">
+                    <inertial pos="0 0 0" mass="0.03" diaginertia="1e-05 1e-05 1e-05" />
+                    <geom class="visual" mesh="FR_foot" material="rubber_black" />
+                    <geom class="collision" size="0.028" pos="0.0012 0 0.0012" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="RL_hip" pos="-0.2119 0.06 0">
+        <inertial pos="0.0046637 -0.0088505 -3.8901e-05" quat="0.439127 0.426151 0.562725 0.55579" mass="0.695" diaginertia="0.00058247 0.000550228 0.000447202" />
+        <joint name="RL_hip_joint" axis="1 0 0" range="-0.785 0.785" armature="0.03" actuatorfrcrange="-60 60" />
+        <geom class="visual" mesh="RL_hip" material="cap_silver" />
+        <body name="RL_thigh" pos="0 0.1054 0">
+          <inertial pos="-0.0068766 -0.022228 -0.039019" quat="0.990443 0.118947 0.0612549 0.0334983" mass="1.25" diaginertia="0.00621983 0.0058049 0.00118897" />
+          <joint name="RL_thigh_joint" axis="0 1 0" range="-1.3 4.19" armature="0.03" actuatorfrcrange="-60 60" />
+          <geom class="visual" mesh="RL_thigh" material="shell_dark" />
+          <geom class="collision" type="cylinder" size="0.04 0.05" pos="0 -0.03 0" quat="0.707035 0.707179 0 0" />
+          <geom class="collision" type="box" size="0.0225 0.015 0.07" pos="-0.02 0 -0.09" quat="0.99875 0 0.0499792 0" />
+          <geom class="collision" type="box" size="0.005 0.0175 0.02" pos="-0.02 0 -0.21" quat="0.926798 0 -0.375559 0" />
+          <body name="RL_calf" pos="0 0 -0.212">
+            <inertial pos="0.0078616 -7.7491e-08 -0.085034" quat="0.705901 -0.0412696 -0.0412696 0.705901" mass="0.22" diaginertia="0.001123 0.0011103 3.49173e-05" />
+            <joint name="RL_calf_joint" axis="0 1 0" range="-2.7677 -0.8133" armature="0.03" actuatorfrcrange="-90 90" />
+            <geom class="visual" mesh="RL_calf" material="calf_silver" />
+            <geom class="collision" type="cylinder" size="0.013 0.025" pos="0.011 0 -0.08" quat="0.989864 0 -0.142018 0" />
+            <geom class="collision" type="cylinder" size="0.012 0.03" pos="0.0215 0 -0.13" quat="0.99875 0 -0.0499792 0" />
+            <geom class="collision" type="cylinder" size="0.012 0.0275" pos="0.02 0 -0.185" quat="0.997189 0 0.0749297 0" />
+            <body name="RL_pad_x" pos="0 0 -0.21344" quat="0.930507622 0 0.366272529 0">
+              <inertial pos="0 0 0" mass="0.005" diaginertia="1e-07 1e-07 1e-07" />
+              <joint name="RL_pad_x_joint" type="slide" axis="1 0 0" range="-0.004 0.004" stiffness="15000" damping="50" armature="0.01" />
+              <body name="RL_pad_y">
+                <inertial pos="0 0 0" mass="0.005" diaginertia="1e-07 1e-07 1e-07" />
+                <joint name="RL_pad_y_joint" type="slide" axis="0 1 0" range="-0.004 0.004" stiffness="15000" damping="50" armature="0.01" />
+                <body name="RL_pad_z">
+                  <inertial pos="0 0 0" mass="0.005" diaginertia="1e-07 1e-07 1e-07" />
+                  <joint name="RL_pad_z_joint" type="slide" axis="0 0 1" range="0 0.008" stiffness="40000" damping="150" armature="0.01" />
+                  <body name="RL_foot" quat="0.930507622 0 -0.366272529 0">
+                    <inertial pos="0 0 0" mass="0.03" diaginertia="1e-05 1e-05 1e-05" />
+                    <geom class="visual" mesh="FL_foot" material="rubber_black" />
+                    <geom class="collision" size="0.028" pos="0.0012 0 0.0012" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="RR_hip" pos="-0.2119 -0.06 0">
+        <inertial pos="0.0046637 0.0088505 -3.89e-05" quat="0.55579 0.562725 0.426151 0.439127" mass="0.695" diaginertia="0.00058247 0.000550228 0.000447202" />
+        <joint name="RR_hip_joint" axis="1 0 0" range="-0.785 0.785" armature="0.03" actuatorfrcrange="-60 60" />
+        <geom class="visual" mesh="RR_hip" material="cap_silver" />
+        <body name="RR_thigh" pos="0 -0.1054 0">
+          <inertial pos="-0.0068763 0.022228 -0.039019" quat="0.990443 -0.118945 0.0612534 -0.0335016" mass="1.25" diaginertia="0.00621993 0.00580499 0.00118898" />
+          <joint name="RR_thigh_joint" axis="0 1 0" range="-1.3 4.19" armature="0.03" actuatorfrcrange="-60 60" />
+          <geom class="visual" mesh="RR_thigh" material="shell_dark" />
+          <geom class="collision" type="cylinder" size="0.04 0.05" pos="0 0.03 0" quat="0.707035 0.707179 0 0" />
+          <geom class="collision" type="box" size="0.0225 0.015 0.07" pos="-0.02 0 -0.09" quat="0.99875 0 0.0499792 0" />
+          <geom class="collision" type="box" size="0.005 0.0175 0.02" pos="-0.02 0 -0.21" quat="0.926798 0 -0.375559 0" />
+          <body name="RR_calf" pos="0 0 -0.212">
+            <inertial pos="0.0078616 -8.6653e-08 -0.085034" quat="0.705901 -0.0412696 -0.0412696 0.705901" mass="0.22" diaginertia="0.001123 0.0011103 3.49173e-05" />
+            <joint name="RR_calf_joint" axis="0 1 0" range="-2.7677 -0.8133" armature="0.03" actuatorfrcrange="-90 90" />
+            <geom class="visual" mesh="RR_calf" material="calf_silver" />
+            <geom class="collision" type="cylinder" size="0.013 0.025" pos="0.011 0 -0.08" quat="0.989864 0 -0.142018 0" />
+            <geom class="collision" type="cylinder" size="0.012 0.03" pos="0.0215 0 -0.13" quat="0.99875 0 -0.0499792 0" />
+            <geom class="collision" type="cylinder" size="0.012 0.0275" pos="0.02 0 -0.185" quat="0.997189 0 0.0749297 0" />
+            <body name="RR_pad_x" pos="0 0 -0.21344" quat="0.930507622 0 0.366272529 0">
+              <inertial pos="0 0 0" mass="0.005" diaginertia="1e-07 1e-07 1e-07" />
+              <joint name="RR_pad_x_joint" type="slide" axis="1 0 0" range="-0.004 0.004" stiffness="15000" damping="50" armature="0.01" />
+              <body name="RR_pad_y">
+                <inertial pos="0 0 0" mass="0.005" diaginertia="1e-07 1e-07 1e-07" />
+                <joint name="RR_pad_y_joint" type="slide" axis="0 1 0" range="-0.004 0.004" stiffness="15000" damping="50" armature="0.01" />
+                <body name="RR_pad_z">
+                  <inertial pos="0 0 0" mass="0.005" diaginertia="1e-07 1e-07 1e-07" />
+                  <joint name="RR_pad_z_joint" type="slide" axis="0 0 1" range="0 0.008" stiffness="40000" damping="150" armature="0.01" />
+                  <body name="RR_foot" quat="0.930507622 0 -0.366272529 0">
+                    <inertial pos="0 0 0" mass="0.03" diaginertia="1e-05 1e-05 1e-05" />
+                    <geom class="visual" mesh="FR_foot" material="rubber_black" />
+                    <geom class="collision" size="0.028" pos="0.0012 0 0.0012" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="piper_base_link" pos="0.215 0 0.145">
+        <inertial pos="-0.00973641 1.83829e-06 0.0414515" quat="0.70428 0.034288 0.0339756 0.708279" mass="1.02" diaginertia="0.00282612 0.00269117 0.000879394" />
+        <geom class="visual" mesh="piper_base_link" material="piper_dark" />
+        <geom class="collision" type="box" size="0.0475 0.04 0.0025" pos="-0.0075 0 0.0025" />
+        <geom class="collision" type="box" size="0.036 0.036 0.041" pos="0 0 0.045" />
+        <geom class="collision" type="box" size="0.0145 0.031 0.043" pos="-0.044 0 0.043" />
+        <body name="piper_link1" pos="0 0 0.123">
+          <inertial pos="0.00032 -0.00041 -0.00348" quat="0.737007 0.671914 -0.0484837 0.0547877" mass="0.71" diaginertia="0.0005012 0.00045752 0.00040836" />
+          <joint name="piper_joint1" axis="0 0 1" range="-2.61799 2.61799" actuatorfrcrange="-100 100" />
+          <geom class="visual" mesh="piper_link1" material="piper_dark" />
+          <geom class="collision" type="box" size="0.036 0.037 0.009" pos="0 0 -0.034" />
+          <geom class="collision" type="box" size="0.0305 0.0305 0.039" pos="0 0.002 0" quat="0.707107 0.707107 0 0" />
+          <body name="piper_link2" quat="0.047971 -0.0479709 -0.705478 -0.705478">
+            <inertial pos="0.21852 -0.00861 0.00126" quat="0.479919 0.532436 0.466857 0.517913" mass="1.16" diaginertia="0.0676841 0.0675582 0.00106833" />
+            <joint name="piper_joint2" axis="0 0 1" range="0 3.14159" actuatorfrcrange="-100 100" />
+            <geom class="visual" mesh="piper_link2" material="piper_silver" />
+            <geom class="collision" type="box" size="0.025 0.025 0.013" pos="0 0 0.036" />
+            <geom class="collision" type="box" size="0.025 0.025 0.013" pos="0 0 -0.036" />
+            <geom class="collision" type="box" size="0.034 0.034 0.049" pos="0.28503 -0.002 0" />
+            <geom class="collision" type="box" size="0.026 0.0245 0.048" pos="0.048 -0.006 0" />
+            <geom class="collision" type="box" size="0.097 0.021 0.0205" pos="0.143 -0.027 0" quat="0.995491 0 0 -0.0948572" />
+            <geom class="collision" type="box" size="0.0255 0.0365 0.048" pos="0.245 -0.026 0" quat="0.955336 0 0 0.29552" />
+            <body name="piper_link3" pos="0.28503 0 0" quat="0.624016 0 0 -0.781412">
+              <inertial pos="-0.01999 -0.14808 -0.00053" quat="0.70534 0.70619 0.0352022 0.0505251" mass="0.5" diaginertia="0.0136724 0.0136332 0.000267444" />
+              <joint name="piper_joint3" axis="0 0 1" range="-2.96706 0" actuatorfrcrange="-100 100" />
+              <geom class="visual" mesh="piper_link3" material="piper_silver" />
+              <geom class="collision" type="box" size="0.0305 0.0305 0.0405" />
+              <geom class="collision" type="box" size="0.022 0.022 0.0405" pos="-0.017 -0.041 0" quat="0.987227 0 0 -0.159318" />
+              <geom class="collision" type="box" size="0.017 0.0555 0.0205" pos="-0.022 -0.104 0" />
+              <geom class="collision" type="box" size="0.032 0.032 0.04" pos="-0.02198 -0.17475 0" quat="0.707107 0.707107 0 0" />
+              <body name="piper_link4" pos="-0.02198 -0.25075 0" quat="0.707107 0.707107 0 0">
+                <inertial pos="0.00013 -0.00076 -0.00394" quat="0.727848 0.0276487 -0.0387803 0.684082" mass="0.38" diaginertia="0.000189565 0.00017841 0.000145735" />
+                <joint name="piper_joint4" axis="0 0 1" range="-1.74533 1.74533" actuatorfrcrange="-100 100" />
+                <geom class="visual" mesh="piper_link4" material="piper_dark" />
+                <geom class="collision" type="box" size="0.032 0.032 0.008" pos="-0.0015 0 -0.028" />
+                <geom class="collision" type="box" size="0.029 0.029 0.0285" pos="0 0.0045 0" quat="0.707107 0.707107 0 0" />
+                <body name="piper_link5" quat="0.707107 -0.707107 0 0">
+                  <inertial pos="0.00018 -0.06104 -0.00227" quat="0.709375 0.704813 -0.00301298 0.00422225" mass="0.383" diaginertia="0.00172319 0.00171178 0.000179292" />
+                  <joint name="piper_joint5" axis="0 0 1" range="-1.22173 1.22173" actuatorfrcrange="-100 100" />
+                  <geom class="visual" mesh="piper_link5" material="piper_silver" />
+                  <geom class="collision" type="box" size="0.027 0.027 0.005" pos="0 -0.006 -0.028" />
+                  <geom class="collision" type="box" size="0.027 0.011 0.03" pos="0 -0.031 -0.0015" />
+                  <geom class="collision" type="box" size="0.0285 0.0285 0.031" pos="0 -0.059 0" quat="0.707107 0.707107 0 0" />
+                  <body name="piper_link6" pos="8.8259e-05 -0.091 0" quat="0.707107 0.707107 0 0">
+                    <inertial pos="0.00134941 0 -0.00344975" quat="0.518461 0.518461 -0.480831 0.480831" mass="0.0165541" diaginertia="2.85297e-06 1.51721e-06 1.51721e-06" />
+                    <joint name="piper_joint6" axis="0 0 1" range="-2.96706 2.96706" actuatorfrcrange="-100 100" />
+                    <geom class="visual" mesh="piper_link6" material="piper_dark" />
+                    <geom class="collision" type="box" size="0.018 0.018 0.002" pos="0 0 -0.002" />
+                    <body name="gripper" quat="0.707107 0 -0.707107 0">
+                      <inertial pos="0.034044 0.000137804 7.47869e-05" mass="0.49" fullinertia="0.0004585 0.0001355 0.000388 8.212e-07 -1.563e-06 -4.894e-07" />
+                      <geom class="visual" mesh="flange" quat="0.707107 0 0.707107 0" material="piper_silver" />
+                      <geom class="visual" mesh="gripper_base" pos="0.0045 0 0" quat="0.707107 0 0.707107 0" material="piper_dark" />
+                      <geom class="collision" type="box" size="0.0225 0.0285 0.0285" pos="0.0225 0 0" />
+                      <geom class="collision" type="box" size="0.013 0.082 0.022" pos="0.057 0 0" />
+                      <camera name="left" pos="0.0727 0 0.0705" xyaxes="0 -1 0 0.4226 0 0.9063" fovy="80" />
+                      <body name="finger_1" pos="0.1425 0 0" quat="0.5 0.5 0.5 -0.5">
+                        <inertial pos="0.000651 -0.049193 0.009723" mass="0.025" fullinertia="7.371e-05 7.81e-06 7.47e-05 -1.13e-06 2.1e-07 -1.372e-05" />
+                        <joint name="finger_1" type="slide" axis="0 0 1" range="0 0.05" armature="0.15" />
+                        <geom class="visual" mesh="finger" material="piper_silver" />
+                        <geom type="box" group="3" size="0.0145 0.018 0.007" pos="0 -0.018 0.007" friction="1.5 0.02 0.001" condim="6" density="0" />
+                      </body>
+                      <body name="finger_2" pos="0.1425 0 0" quat="0.5 -0.5 -0.5 -0.5">
+                        <inertial pos="0.000651 -0.049193 0.009723" mass="0.025" fullinertia="7.371e-05 7.81e-06 7.47e-05 -1.13e-06 2.1e-07 -1.372e-05" />
+                        <joint name="finger_2" type="slide" axis="0 0 1" range="0 0.05" armature="0.15" />
+                        <geom class="visual" mesh="finger" material="piper_silver" />
+                        <geom type="box" group="3" size="0.0145 0.018 0.007" pos="0 -0.018 0.007" friction="1.5 0.02 0.001" condim="6" density="0" />
+                      </body>
+                      <body name="tcp_link" pos="0.131514 0 0.000161">
+                        <inertial pos="0 0 0" mass="0.001" diaginertia="0.0001 0.0001 0.0001" />
+                        <site name="single_tcp" pos="0.010986 0 0" rgba="0 0 0 0" />
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="payload" pos="-0.046 0 0.122">
+        <inertial pos="0.00894 -0.00017 0.0397" quat="0.711404 -0.699844 0.0448362 0.0459608" mass="5.15266" diaginertia="0.0195083 0.0689309 0.0703507" />
+        <geom class="visual" type="box" size="0.122 0.065 0.04" material="payload_dark" />
+        <geom class="collision" type="box" size="0.122 0.065 0.04" />
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="FL_calf" body2="FL_foot" />
+    <exclude body1="FR_calf" body2="FR_foot" />
+    <exclude body1="RL_calf" body2="RL_foot" />
+    <exclude body1="RR_calf" body2="RR_foot" />
+  </contact>
+  <equality>
+    <joint joint1="finger_2" joint2="finger_1" />
+  </equality>
+  <actuator>
+    <position name="FL_hip_joint" joint="FL_hip_joint" />
+    <position name="FL_thigh_joint" joint="FL_thigh_joint" />
+    <position name="FL_calf_joint" joint="FL_calf_joint" />
+    <position name="FR_hip_joint" joint="FR_hip_joint" />
+    <position name="FR_thigh_joint" joint="FR_thigh_joint" />
+    <position name="FR_calf_joint" joint="FR_calf_joint" />
+    <position name="RL_hip_joint" joint="RL_hip_joint" />
+    <position name="RL_thigh_joint" joint="RL_thigh_joint" />
+    <position name="RL_calf_joint" joint="RL_calf_joint" />
+    <position name="RR_hip_joint" joint="RR_hip_joint" />
+    <position name="RR_thigh_joint" joint="RR_thigh_joint" />
+    <position name="RR_calf_joint" joint="RR_calf_joint" />
+    <position name="piper_joint1" joint="piper_joint1" />
+    <position name="piper_joint2" joint="piper_joint2" />
+    <position name="piper_joint3" joint="piper_joint3" />
+    <position name="piper_joint4" joint="piper_joint4" />
+    <position name="piper_joint5" joint="piper_joint5" />
+    <position name="piper_joint6" joint="piper_joint6" />
+    <position name="single_gripper" joint="finger_1" kp="1500" kv="60" forcerange="-60 60" />
+  </actuator>
+</mujoco>

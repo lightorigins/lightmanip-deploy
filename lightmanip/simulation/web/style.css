@@ -1,0 +1,61 @@
+:root { --ink: #16211f; --soft: #6b7573; --line: #dfe3e2; --left: #1f78ff; --right: #ff7a1a; }
+* { box-sizing: border-box; margin: 0; }
+body { display: grid; grid-template-columns: minmax(0, 1fr) 340px; height: 100vh; color: var(--ink); background: #fff;
+  font: 14px/1.45 -apple-system, "Segoe UI", "PingFang SC", "Noto Sans", sans-serif; }
+main { position: relative; overflow: hidden; background: #d9dcde; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#hud { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#cover { position: absolute; inset: 0; display: grid; place-content: center; padding: 2rem; text-align: center; background: #d9dcde; }
+#cover[hidden] { display: none; }
+#cameras { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; gap: 12px; justify-content: center; pointer-events: none; }
+figure { position: relative; flex: 0 1 212px; min-width: 0; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 14px #0005; }
+figure canvas { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+figcaption { position: absolute; left: 8px; top: 6px; padding: 1px 7px; border-radius: 6px; color: #fff; background: #0009; font-size: 12px; }
+#legend { position: absolute; left: 16px; top: 16px; display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 7px 12px; border-radius: 10px; background: #ffffffd9; font-size: 12px; }
+#legend span::before { content: ""; display: inline-block; width: 14px; height: 6px; margin-right: 6px; border-radius: 3px; vertical-align: 2px; background: var(--left); }
+#legend .right::before { background: var(--right); }
+#legend .trail::before { width: 14px; height: 3px; vertical-align: 3px; background: #ffffff; box-shadow: 0 0 0 1px #9aa; }
+aside > * { flex: none; }
+aside { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-left: 1px solid var(--line); overflow-y: auto; }
+nav { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 3px; border-radius: 10px; background: #1b2a2712; }
+nav:empty { display: none; }
+nav a { padding: 6px 2px; border-radius: 8px; color: var(--soft); font-size: 13px; font-weight: 600; text-align: center; text-decoration: none; }
+nav a:hover { color: var(--ink); }
+nav a[aria-current] { color: var(--ink); background: #fff; box-shadow: 0 1px 3px #0002; }
+h1 { font-size: 20px; font-weight: 600; }
+h2 { margin-top: 4px; font-size: 14px; font-weight: 600; }
+label { display: grid; gap: 4px; color: var(--soft); font-size: 12px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+input, select, textarea, button { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: #fff; font: inherit; font-size: 14px; }
+textarea { resize: vertical; }
+button { cursor: pointer; font-weight: 600; }
+button.main { border-color: var(--ink); color: #fff; background: var(--ink); }
+button:disabled { opacity: 0.45; cursor: default; }
+:focus-visible { outline: 2px solid var(--left); outline-offset: 2px; }
+form { display: grid; gap: 4px; color: var(--soft); font-size: 12px; }
+form p.good { color: #0a7a3d; }
+form p.bad { color: #b3261e; }
+form a { color: inherit; }
+.join { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.check { display: flex; align-items: center; gap: 8px; }
+.check input { width: auto; }
+#note { min-height: 1.45em; }
+#note.good { color: #0a7a3d; }
+#note.bad { color: #b3261e; }
+dl { display: grid; grid-template-columns: 1fr auto; }
+dt, dd { padding: 5px 0; border-bottom: 1px dashed var(--line); }
+dt { color: var(--soft); }
+dd { text-align: right; font-variant-numeric: tabular-nums; }
+#chart { width: 100%; height: 225px; }
+/* A page that is all picture: the controls lie on it, and while the robots work only the button to stop them is left. */
+.bare { display: block; height: 100vh; }
+.bare main { height: 100%; }
+.bare aside { position: absolute; left: 24px; top: 24px; width: 300px; max-height: calc(100% - 48px); border: 0; border-radius: 18px; background: #ffffffd0; backdrop-filter: blur(20px); }
+.bare .row { align-items: end; }
+.bare.running aside { width: auto; padding: 0; border-radius: 8px; }
+.bare.running aside > :not(#start) { display: none; }
+@media (max-width: 800px) {
+  body { grid-template-columns: 1fr; grid-template-rows: 62vh auto; height: auto; }
+  aside { border-left: 0; }
+  #cameras { gap: 6px; left: 8px; right: 8px; bottom: 8px; }
+}

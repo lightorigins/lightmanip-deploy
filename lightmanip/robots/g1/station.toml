@@ -1,0 +1,29 @@
+# What differs from one G1 to the next. Copy this file and fill it in before the robot moves.
+
+robot = "g1"
+hands = "both"  # that the model moves: "both", "left" or "right"
+
+# Where the right palm goes, and the left one in its mirror image: x ahead of the standing robot, y to its left and z
+# above the floor in meters, then a quaternion (w, x, y, z).
+start = [0.304, -0.216, 0.808, 0.9819, 0.0133, 0.1886, 0.0061]  # where a task begins. For a high table z = 0.937.
+rest = [0.160, -0.254, 0.650, 0.8026, -0.0850, 0.5845, -0.0810]  # beside the body
+
+# UVC cameras that send MJPG. List yours with: ls -l /dev/v4l/by-id
+# Frames are cropped at the center to 4:3 and scaled to 640 x 480. crop is the part of their height to keep, for cameras
+# with a wide view. crop, exposure (units of 100 us), gain and focus are optional.
+# You need the wrist camera of every hand in use. With one hand you may leave out the one in the head, top.
+[cameras.top]
+device = "/dev/v4l/by-id/REPLACE-head"
+size = [640, 480]
+
+[cameras.left]
+device = "/dev/v4l/by-id/REPLACE-left-wrist"
+size = [640, 480]
+rate = 15
+crop = 0.9
+
+[cameras.right]
+device = "/dev/v4l/by-id/REPLACE-right-wrist"
+size = [640, 480]
+rate = 15
+crop = 0.9

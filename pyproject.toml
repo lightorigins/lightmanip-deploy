@@ -1,0 +1,61 @@
+[project]
+name = "lightmanip-deploy"
+version = "1.0.0"
+description = "How to run the LightManip-0 API on robots: two I2RT YAM arms, a Unitree G1 and a Unitree AS2"
+readme = "README.md"
+license = "Apache-2.0"
+# Before 3.13 the clock on Windows only has steps of 16 ms, and NumPy 2.2.6, which i2rt wants, has no packages for 3.14.
+requires-python = "==3.13.*"
+dependencies = [
+    "aiohttp>=3.11,<4",
+    "mujoco==3.11.0",
+    "numpy>=2,<3",
+    "onnxruntime>=1.29,<2",
+    "pillow>=11,<13",
+]
+
+[project.optional-dependencies]  # what each real robot needs
+as2 = [
+    "opencv-python>=4.11,<4.12",
+]
+g1 = [
+    "opencv-python>=4.11,<4.12",
+]
+yam = [
+    "i2rt",
+    "opencv-python>=4.11,<4.12",
+]
+
+[project.scripts]
+lightmanip = "lightmanip.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.8,<1"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+module-name = "lightmanip"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.uv]
+default-groups = []
+
+[tool.uv.sources]
+i2rt = { git = "https://github.com/i2rt-robotics/i2rt", rev = "efd1e43186abfc5a9659d8d50823dbc900198447" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["draws: needs MuJoCo's own drawing, and so OpenGL"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B905"]
+per-file-ignores = { "tests/test_*real.py" = ["E402"] }

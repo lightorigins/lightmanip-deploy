@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.20)
+project(g1_robot CXX)
+set(CMAKE_CXX_STANDARD 17)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+set(CMAKE_BUILD_RPATH_USE_ORIGIN ON)
+
+set(ONNXRUNTIME "" CACHE PATH "An unpacked release of ONNX Runtime 1.29 or later")
+set(UNITREE_SDK2 "" CACHE PATH "A checkout of unitree_sdk2")
+find_package(Eigen3 REQUIRED NO_MODULE)
+find_package(nlohmann_json REQUIRED)
+find_package(Threads REQUIRED)
+set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+add_subdirectory(${UNITREE_SDK2} unitree_sdk2)
+
+add_library(controller STATIC src/controller.cpp src/odometry.cpp src/machine.cpp)
+target_include_directories(controller PUBLIC src ${ONNXRUNTIME}/include)
+target_link_libraries(controller PUBLIC ${ONNXRUNTIME}/lib/libonnxruntime.so Eigen3::Eigen
+  nlohmann_json::nlohmann_json Threads::Threads)
+target_compile_options(controller PUBLIC -Wall -Wextra)
+
+add_executable(g1_robot src/main.cpp)
+target_link_libraries(g1_robot PRIVATE controller unitree_sdk2)
+target_compile_definitions(g1_robot PRIVATE G1_ROOT="${CMAKE_CURRENT_SOURCE_DIR}")

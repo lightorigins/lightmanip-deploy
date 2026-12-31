@@ -312,7 +312,7 @@ def test_a_request_that_came_too_early_is_sent_again(monkeypatch):
     threading.Thread(target=server.serve_forever, daemon=True).start()
     monkeypatch.setenv("LIGHT_API_BASE", f"http://127.0.0.1:{server.server_port}")
     monkeypatch.setenv("LIGHT_API_KEY", "none")
-    monkeypatch.setattr(client, "PAUSES", (0.01, 0.01))
+    monkeypatch.setattr("lightorigins.manipulation.PAUSES", (0.01, 0.01))
     try:
         answers[:] = [429, 429, 200]
         client.Session(("left",), ("single",)).close()

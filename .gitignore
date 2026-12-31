@@ -35,3 +35,6 @@ check-*.jpg
 /station.toml
 /lightmanip/robots/as2/onboard/config/piper.conf
 /runs/
+
+/dist/
+/sdk/dist/

@@ -1,0 +1,72 @@
+name: Distributions
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          lfs: true
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+      - id: version
+        run: echo "version=$(uv version --short --project sdk)" >> "$GITHUB_OUTPUT"
+      - run: |
+          git lfs fsck
+          uv build --out-dir dist sdk
+          uv build --wheel --out-dir dist .
+          uvx twine check --strict dist/*
+          python3 tests/check_wheels.py
+          uv venv --python 3.10 /tmp/client
+          uv pip install --python /tmp/client/bin/python dist/lightorigins-*.whl
+          /tmp/client/bin/python -I -m unittest discover -s sdk/tests
+          uv venv --python 3.13 /tmp/demo
+          uv pip install --python /tmp/demo/bin/python dist/*.whl
+          /tmp/demo/bin/lightmanip --help
+          cd dist
+          sha256sum *.whl *.tar.gz > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: distributions
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+            dist/SHA256SUMS
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      id-token: write
+      contents: write
+    steps:
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          enable-cache: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: distributions
+          path: dist
+      - run: |
+          cd dist
+          sha256sum -c SHA256SUMS
+          uv publish --trusted-publishing always lightorigins-*.whl lightorigins-*.tar.gz
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: gh release create "v$VERSION" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --generate-notes

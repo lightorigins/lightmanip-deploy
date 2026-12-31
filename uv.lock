@@ -424,6 +424,7 @@ version = "1.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },
+    { name = "lightorigins" },
     { name = "mujoco" },
     { name = "numpy" },
     { name = "onnxruntime" },
@@ -451,6 +452,7 @@ dev = [
 requires-dist = [
     { name = "aiohttp", specifier = ">=3.11,<4" },
     { name = "i2rt", marker = "extra == 'yam'", git = "https://github.com/i2rt-robotics/i2rt?rev=efd1e43186abfc5a9659d8d50823dbc900198447" },
+    { name = "lightorigins", editable = "sdk" },
     { name = "mujoco", specifier = "==3.11.0" },
     { name = "numpy", specifier = ">=2,<3" },
     { name = "onnxruntime", specifier = ">=1.29,<2" },
@@ -463,6 +465,11 @@ provides-extras = ["as2", "g1", "yam"]
 
 [package.metadata.requires-dev]
 dev = [{ name = "pytest", specifier = ">=8" }]
+
+[[package]]
+name = "lightorigins"
+version = "1.0.0"
+source = { editable = "sdk" }
 
 [[package]]
 name = "lz4"

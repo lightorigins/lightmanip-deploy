@@ -37,7 +37,16 @@ to three very different robots, and shows what it takes to connect it, to run it
 > **This repository contains code that moves real robots, and so far it has only been tested offline.** Run it on a robot
 > only where a failure can hurt nobody. Read the [disclaimer](#disclaimer) first, then follow the guide step by step.
 
-## Quick start
+## Install the client
+
+For API calls alone, use [lightorigins](sdk/README.md) on Python 3.10+. It uses the standard library.
+Until the first PyPI release, use `uv pip install ./sdk` or `python -m pip install ./sdk` from this checkout.
+After publication, use `uv add lightorigins` or `python -m pip install lightorigins`.
+
+For simulation, download both wheels from the same [release](https://github.com/lightorigins/lightmanip-deploy/releases)
+when available. See [wheel installation and release checks](docs/package.md).
+
+## Quick start from source
 
 You need no robot and no weights, only [uv](https://docs.astral.sh/uv/getting-started/installation/),
 [Git LFS](https://git-lfs.com) and an [API key](#which-address).
@@ -110,8 +119,9 @@ flowchart TB
 **Where to look**, for people and for coding agents:
 
 ```text
+sdk/src/lightorigins/ Client and Session (HTTP). Standard library only.
 lightmanip/
-├── client.py         Start here. Session (HTTP), Robot (the four methods), run (the loop). Standard library only.
+├── client.py         Start here. Robot, run (the loop), Session with logging.
 ├── robots/           One folder for each robot. __init__.py says what a robot has to describe.
 │   ├── yam/          Two arms on a fixed base, moved by inverse kinematics
 │   ├── g1/           Humanoid                 ┐ moved by a learned controller. For the real robot,

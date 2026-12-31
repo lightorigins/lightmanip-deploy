@@ -2,11 +2,13 @@
 name = "lightmanip-deploy"
 version = "1.0.0"
 description = "How to run the LightManip-0 API on robots: two I2RT YAM arms, a Unitree G1 and a Unitree AS2"
-readme = "README.md"
+readme = "docs/package.md"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
 license = "Apache-2.0"
 # Before 3.13 the clock on Windows only has steps of 16 ms, and NumPy 2.2.6, which i2rt wants, has no packages for 3.14.
 requires-python = "==3.13.*"
 dependencies = [
+    "lightorigins==1.0.0",
     "aiohttp>=3.11,<4",
     "mujoco==3.11.0",
     "numpy>=2,<3",
@@ -46,6 +48,7 @@ dev = [
 default-groups = []
 
 [tool.uv.sources]
+lightorigins = { path = "sdk", editable = true }
 i2rt = { git = "https://github.com/i2rt-robotics/i2rt", rev = "efd1e43186abfc5a9659d8d50823dbc900198447" }
 
 [tool.pytest.ini_options]

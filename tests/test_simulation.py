@@ -529,7 +529,7 @@ def test_a_rejected_first_request_is_only_sent_again_when_the_service_was_busy(m
             self.end_headers()
             self.wfile.write(b"{}")
 
-    monkeypatch.setattr(client, "PAUSES", (0.01, 0.01))
+    monkeypatch.setattr("lightorigins.manipulation.PAUSES", (0.01, 0.01))
     monkeypatch.setattr(run, "write_video", lambda *args: None)
     monkeypatch.setattr(run.shutil, "which", lambda name: name)
     monkeypatch.setattr(Station, "_photograph", lambda self, views, qpos: [b"image"] * len(views))
